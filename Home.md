@@ -1,31 +1,31 @@
 # RAG Showcase
 
-**Six modern RAG strategies, compared side-by-side** — each served as an
-OpenAI-compatible endpoint on a fully-local [Atlas](https://github.com/thekaveh/atlas)
-stack, with a reproducible LLM **judge-panel** harness that measures *which approach
-wins on which kind of question*.
+Six modern RAG strategies, compared side by side — each served as an OpenAI-compatible
+endpoint on a fully-local [Atlas](https://github.com/thekaveh/atlas) stack, with a
+reproducible judge-panel evaluation harness that measures which approach wins on which
+kind of question.
 
-## 📖 Full documentation site
+## 1. Documentation
 
-The complete, always-current documentation is published straight from the repo (so it
-never drifts):
+The complete documentation is published as a site, generated from the repository so it
+stays current:
 
-## → **https://thekaveh.github.io/rag-showcase/**
+**https://thekaveh.github.io/rag-showcase/**
 
-| Jump to | What's there |
-|---|---|
-| 🚀 [Quick Start](https://thekaveh.github.io/rag-showcase/guide/quickstart.html) | One-command bring-up + driving the comparison in Open WebUI |
-| 🧭 [The Six Approaches](https://thekaveh.github.io/rag-showcase/approaches.html) | `vanilla` · `hybrid` · `contextual` · `graph` · `agentic` · `n8n-adaptive` |
-| ⚖️ [Evaluation & Results](https://thekaveh.github.io/rag-showcase/evaluation-methodology.html) | Judge-panel methodology + measured rankings by dataset complexity |
-| 🗺️ [Architecture](https://thekaveh.github.io/rag-showcase/architecture.html) | System topology + two live interactive diagrams |
+| Section | Contents |
+|---------|----------|
+| [Quick Start](https://thekaveh.github.io/rag-showcase/guide/quickstart.html) | One-command bring-up and driving the comparison in Open WebUI |
+| [The Six Approaches](https://thekaveh.github.io/rag-showcase/approaches.html) | vanilla, hybrid, contextual, graph, agentic, and n8n-adaptive |
+| [Evaluation and Results](https://thekaveh.github.io/rag-showcase/evaluation-methodology.html) | Judge-panel methodology and measured rankings by dataset complexity |
+| [Architecture](https://thekaveh.github.io/rag-showcase/architecture.html) | System topology and interactive diagrams |
 
-## Project links
+## 2. Repository
 
-- 💻 **Repository:** <https://github.com/thekaveh/rag-showcase> ([README](https://github.com/thekaveh/rag-showcase#readme))
-- 🧱 **Atlas:** <https://github.com/thekaveh/atlas> — the fully-local AI stack it runs on
+- Source code and README: <https://github.com/thekaveh/rag-showcase>
+- Atlas, the fully-local AI stack it runs on: <https://github.com/thekaveh/atlas>
 
----
+## 3. About this wiki
 
-ℹ️ *The canonical documentation is the [documentation site](https://thekaveh.github.io/rag-showcase/),
-generated automatically from the repo's `docs/`. This wiki points there rather than
-keeping a second copy, so nothing goes stale.*
+The canonical documentation is the documentation site, generated automatically from the
+repository's `docs/` directory. This wiki is a concise entry point and does not duplicate
+that content, so nothing drifts out of date.
