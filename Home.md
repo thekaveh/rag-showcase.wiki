@@ -1,6 +1,6 @@
 # RAG Showcase
 
-Six modern RAG strategies, compared side by side — each served as an OpenAI-compatible
+Six modern RAG approaches, compared side by side — each served as an OpenAI-compatible
 endpoint on a fully-local [Atlas](https://github.com/thekaveh/atlas) stack, with a
 reproducible judge-panel evaluation harness that measures which approach wins on which
 kind of question.
