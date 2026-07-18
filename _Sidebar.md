@@ -23,9 +23,10 @@
 
 ## Evaluation and Results
 - [5.1 Evaluation Methodology](evaluation-methodology)
-- [5.2 RAG Approaches — Live Comparison](comparison)
-- [5.3 Dataset Complexity Report](dataset-complexity-report)
-- [5.4 Live Run Result Snapshots](results-README)
+- [5.2 Evaluation Results and Leaderboards](evaluation-results)
+- [5.3 Live Comparison](comparison)
+- [5.4 Dataset Complexity Report](dataset-complexity-report)
+- [5.5 Live Run Result Snapshots](results-README)
 
 ## Data and Components
 - [6.1 Corpus Overview](components-corpus)
@@ -39,3 +40,5 @@
 - [7.4 Approach Flavors Implementation Plan](superpowers-plans-2026-07-02-approach-flavors)
 - [7.5 Atlas LightRAG Alignment Implementation Plan](superpowers-plans-2026-07-02-atlas-lightrag-alignment)
 - [7.6 Cyber Threat Dataset Implementation Plan](superpowers-plans-2026-07-03-cyber-threat-dataset)
+- [7.7 Sortable Evaluation Leaderboards Design](superpowers-specs-2026-07-17-sortable-evaluation-leaderboards-design)
+- [7.8 Sortable Evaluation Leaderboards Implementation Plan](superpowers-plans-2026-07-17-sortable-evaluation-leaderboards)
