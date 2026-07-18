@@ -1,31 +1,113 @@
-# RAG Showcase
+---
+hide:
+  - navigation
+---
 
-Six modern RAG approaches, compared side by side — each served as an OpenAI-compatible
-endpoint on a fully-local [Atlas](https://github.com/thekaveh/atlas) stack, with a
-reproducible judge-panel evaluation harness that measures which approach wins on which
-kind of question.
+# 1 RAG Showcase
 
-## 1. Documentation
+<div class="hero-tagline" markdown>
+Seven RAG approaches, compared side by side — each served as an OpenAI-compatible
+endpoint on a fully-local [Atlas](https://github.com/thekaveh/atlas) stack. Ask one
+question in Open WebUI and watch the approaches answer in parallel, with a uniform
+answer, retrieved-context, and metrics surface. It doubles as a reproducible evaluation
+harness that measures *which approach wins on which kind of question*.
+</div>
 
-The complete documentation is published as a site, generated from the repository so it
-stays current:
+[Quick Start](guide-quickstart.md){ .md-button .md-button--primary }
+[Measured Results](comparison.md){ .md-button }
 
-**https://thekaveh.github.io/rag-showcase/**
+## 1. The Seven Approaches
 
-| Section | Contents |
-|---------|----------|
-| [Quick Start](https://thekaveh.github.io/rag-showcase/guide/quickstart.html) | One-command bring-up and driving the comparison in Open WebUI |
-| [The Six Approaches](https://thekaveh.github.io/rag-showcase/approaches.html) | vanilla, hybrid, contextual, graph, agentic, and n8n-adaptive |
-| [Evaluation and Results](https://thekaveh.github.io/rag-showcase/evaluation-methodology.html) | Judge-panel methodology and measured rankings by dataset complexity |
-| [Architecture](https://thekaveh.github.io/rag-showcase/architecture.html) | System topology and interactive diagrams |
+| Endpoint | Approach | Designed to shine on |
+|----------|----------|----------------------|
+| [`vanilla-rag`](approaches.md#3-vanilla-rag) | Dense top-k retrieval, then a single generation call (the control) | Simple factoids; the baseline |
+| [`hybrid-rag`](approaches.md#4-hybrid-rag) | Weaviate hybrid retrieval (BM25 + dense), then TEI reranking | Exact keyword and identifier queries |
+| [`contextual-rag`](approaches.md#5-contextual-rag) | Anthropic Contextual Retrieval over context-prefixed chunks | Context-starved chunks |
+| [`graph-rag`](approaches.md#6-graph-rag) | LightRAG over extracted entities, relationships, and vector context | Graph-shaped relationship questions |
+| [`agentic-rag`](approaches.md#7-agentic-rag) | ReAct loop over vector and graph retrieval tools | Multi-hop and comparative questions |
+| [`n8n-adaptive-rag`](approaches.md#8-n8n-adaptive-rag) | Low-code workflow that routes by query complexity | Mixed simple-and-complex batches |
+| [`lazy-graph-rag`](approaches.md#9-experimental-lazy-graph-rag) | Deterministic concept graph with budgeted query-time expansion | Graph-shaped corpora under a lower indexing budget |
 
-## 2. Repository
+The last column is the design intent behind each demo query family, not a measured
+result — the committed runs contradict some intended contrasts (see the
+[per-query winners](dataset-complexity-report.md)).
 
-- Source code and README: <https://github.com/thekaveh/rag-showcase>
-- Atlas, the fully-local AI stack it runs on: <https://github.com/thekaveh/atlas>
+Any approach can also expose tuned **flavors** — for example `hybrid-rag-high-recall`
+or `graph-rag-fast` — that route to the same base approach with reproducible parameter
+overrides and their own selectable model alias. See [Flavor Tuning](approach-flavor-tuning.md).
 
-## 3. About this wiki
+The [experimental `lazy-graph-rag`](lazy-graph-rag.md) endpoint is the seventh
+supported base approach. It remains outside the backward-compatible ad hoc
+`default` matrix expansion, but joins the measured dataset ladder when
+`--include-flavor-tier` is selected.
 
-The canonical documentation is the documentation site, generated automatically from the
-repository's `docs/` directory. This wiki is a concise entry point and does not duplicate
-that content, so nothing drifts out of date.
+## 2. Headline Result
+
+The 2026-07-17 ladder ran all seven base approaches and all twelve named flavors
+across three datasets of increasing structure. All 380 answer cells succeeded:
+140 base-family cells and 240 flavor cells. Base-family winners shifted with the
+input:
+
+| Dataset | Winning configuration | Judge score |
+|---------|-----------------------|:-----------:|
+| Baseline curated | `vanilla-rag` | 4.17 |
+| Graph-native dossiers | `lazy-graph-rag` | 4.31 |
+| Cyber-threat graph (MITRE ATT&CK) | `contextual-rag` | 3.17 |
+
+The flavor-tier winners were `lazy-graph-rag-wide`,
+`hybrid-rag-high-recall`, and `hybrid-rag-fast`. Full per-query winners, Ragas
+coverage, judge methodology, and raw snapshots are in
+[Evaluation and Results](evaluation-methodology.md) and the
+[Dataset Complexity Report](dataset-complexity-report.md).
+
+## 3. Documentation
+
+<div class="grid cards" markdown>
+
+-   **Get Started**
+
+    ---
+
+    Prerequisites, one-command bring-up, and driving the comparison in Open WebUI.
+
+    [Quick Start](guide-quickstart.md)
+
+-   **The Approaches**
+
+    ---
+
+    Step-by-step internals, dependencies, and tuning knobs for all seven.
+
+    [Approach Internals](approaches.md)
+
+-   **Evaluation and Results**
+
+    ---
+
+    Judge-panel methodology, the dataset complexity ladder, and the measured rankings.
+
+    [Methodology](evaluation-methodology.md)
+
+-   **Architecture**
+
+    ---
+
+    The plugin seam, LiteLLM, retrieval stores, and workflow services.
+
+    [System Architecture](architecture.md)
+
+</div>
+
+## 4. Fully Local by Default
+
+Everything runs on your own machine: local models through Atlas's Ollama provider
+(`qwen3.6:latest` for chat and LightRAG keyword/query roles, `nomic-embed-text` for
+embeddings, and `mistral-small3.2:24b` for LightRAG extraction), Weaviate and LightRAG
+for retrieval, a TEI reranker, and a local judge panel. No cloud calls are required to
+run the showcase or reproduce its results. See the [Hardware Sizing](hardware.md) guide
+for minimum and recommended profiles.
+
+The project is also a deliberate test-drive of Atlas as reusable infrastructure. The
+[Atlas Reuse Assessment](atlas-reuse-assessment.md) records what reused cleanly, the
+seams that were added, and the [pinned dependency contracts](dependency-contracts.md)
+each integration was verified against.
