@@ -4,10 +4,10 @@ This document defines the reproducible evaluation contract for rag-showcase. It
 explains ownership, invocation, evidence capture, Atlas-backed Ragas evaluation,
 the independent judge panel, resume behavior, and reporting. Its role is the
 protocol, not the ranking presentation: the generated
-[`evaluation-results.md`](evaluation-results.md) page is the canonical complete
+[`evaluation-results.md`](evaluation-results) page is the canonical complete
 leaderboard for every approach and metric. The generated
-[`dataset-complexity-report.md`](dataset-complexity-report.md) is the dataset
-ladder and per-query view; [`results/README.md`](results-README.md) is the
+[`dataset-complexity-report.md`](dataset-complexity-report) is the dataset
+ladder and per-query view; [`results/README.md`](results-README) is the
 committed-artifact ledger.
 
 ## 1. Evaluation Goal and Boundary
@@ -270,7 +270,7 @@ synchronous scoring method. Atlas
 [#596](https://github.com/thekaveh/atlas/issues/596),
 [#597](https://github.com/thekaveh/atlas/issues/597), and
 [#659](https://github.com/thekaveh/atlas/issues/659) resolved those defects. At
-the current `c744467e` pin, Atlas invokes modern collection metrics through their
+the current `3c03bbfc` pin, Atlas invokes modern collection metrics through their
 async batch API, keeps the client on one event loop, and closes it before loop
 teardown. The renewed run therefore records numeric faithfulness and answer
 relevancy wherever each metric is eligible; answer-only LightRAG rows remain
@@ -330,7 +330,7 @@ Each renewed dataset run produces four files:
 | `-judgments.json` | Optional panel verdicts, scores, reasons, and winners. |
 
 Working artifacts live under gitignored `compare/results/`. The ladder publishes
-all four to [`docs/results/`](results-README.md) only after validation. The docs generator
+all four to [`docs/results/`](results-README) only after validation. The docs generator
 copies both JSON and canonical JSONL artifacts to the generated site and wiki, and
 the docs check rejects missing local targets. Historical rows
 with only matrix/judgment snapshots remain valid and readable.
@@ -394,7 +394,7 @@ because no evaluated approach consumes it. The baseline and graph-native tiers r
 on verified-free block `64500-64609` with Atlas `2229fee9`. The cyber tiers ran on
 verified-free block `22000-22109` after the rerank repair, using Atlas `c744467e`.
 Every canonical row records its actual split-run base port and Atlas revision. The
-repository's final submodule pin is `c744467e`. Hardware is run metadata, not an
+repository's current submodule pin is `3c03bbfc`. Hardware is run metadata, not an
 assumption in startup or evaluation code.
 
 Each measured dataset received a cold stack reset, fresh Atlas ingestion job,
@@ -435,7 +435,7 @@ The canonical rows support direct coverage, failure, latency, answer, context,
 Ragas, and judge comparisons. Faithfulness remains intentionally unavailable for
 LightRAG answer-only rows; this is an evidence limitation, not an evaluator or
 answer failure. Read the complete generated tables in
-[`evaluation-results.md`](evaluation-results.md), the interpretation in
-[`comparison.md`](comparison.md), the dataset/per-query ladder in
-[`dataset-complexity-report.md`](dataset-complexity-report.md), and the source
-artifact ledger in [`results/README.md`](results-README.md).
+[`evaluation-results.md`](evaluation-results), the interpretation in
+[`comparison.md`](comparison), the dataset/per-query ladder in
+[`dataset-complexity-report.md`](dataset-complexity-report), and the source
+artifact ledger in [`results/README.md`](results-README).

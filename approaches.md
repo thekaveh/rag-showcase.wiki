@@ -23,12 +23,12 @@ that `/rag` root, `/rag/health`, inherited Kong auth, typed configuration, and
 the plugin's service dependencies. Atlas validates the manifest in consumer
 doctor and again before loading the plugin.
 
-The backend routes are declared as Atlas-managed LiteLLM model aliases, so Open WebUI and
-the comparison harness invoke every approach through LiteLLM's common
+The backend routes are declared as Atlas-managed LiteLLM model aliases, so Open
+WebUI and the comparison harness invoke every approach through LiteLLM's common
 `/v1/chat/completions` surface rather than calling the backend directly. Named
 flavors such as `graph-rag-wide` point at the same base route and are resolved
 from the incoming request model. See
-[`approach-flavor-tuning.md`](approach-flavor-tuning.md) for the current flavor
+[`approach-flavor-tuning.md`](approach-flavor-tuning) for the current flavor
 manifest and benchmark invocation rules.
 
 All approaches use the same selected Atlas ingestion profile and response wrapper:
@@ -69,7 +69,7 @@ local or cloud model, Atlas resolves that model's own adapter, capabilities, and
 request defaults.
 
 The full evaluation protocol, including judge models and result aggregation, is
-documented in [`evaluation-methodology.md`](evaluation-methodology.md).
+documented in [`evaluation-methodology.md`](evaluation-methodology).
 
 ### 1.2 Shared Evaluation Contract
 
@@ -83,7 +83,7 @@ All seven selected approaches can still be compared on successful-answer rate,
 latency, and the optional blinded judge panel. Graph-rag's missing context is recorded as
 `not_evaluable` for context-dependent Ragas metrics, never as a zero and never as
 invented evidence. See
-[`evaluation-methodology.md`](evaluation-methodology.md#5-approach-processes-and-evidence-capabilities).
+[`evaluation-methodology.md`](evaluation-methodology#5-approach-processes-and-evidence-capabilities).
 
 ### 1.3 Approach Lifecycle and Persistence
 
@@ -135,7 +135,7 @@ relevancy remain separate coverage-aware metrics; LightRAG answer-only rows are
 ineligible for faithfulness because its response does not expose exact contexts.
 All 140 base-family answer cells and all judge prompts completed. The same run
 also measured 240 flavor cells, summarized in
-[`approach-flavor-tuning.md`](approach-flavor-tuning.md).
+[`approach-flavor-tuning.md`](approach-flavor-tuning).
 
 | Approach | Baseline curated | Graph-native | Cyber threat intel | Direction |
 |---|---:|---:|---:|---|
@@ -157,7 +157,7 @@ Snapshot files:
   [`evaluation`](results/live-2026-07-17-cyber_threat_intel-evaluation.json)
 
 The matching `*-evidence.jsonl` and `*-judgments.json` files are documented in
-the [`results/` artifact index](results-README.md); JSONL remains a downloadable
+the [`results/` artifact index](results-README); JSONL remains a downloadable
 repository artifact rather than an MkDocs page.
 
 ## 3. `vanilla-rag`
@@ -580,8 +580,9 @@ content fingerprint. Fast, balanced, and wide flavors tune
 `relevance_budget`, `seed_k`, `max_context_chunks`, and graph density. It is
 excluded from the six canonical defaults but was selected explicitly in the
 2026-07-17 ladder. It tied for third on baseline, ranked first on graph-native,
-and tied for second on cyber-threat data. See [`lazy-graph-rag.md`](lazy-graph-rag.md) for its
-full design, phases, metadata contract, limitations, and measured results.
+and tied for second on cyber-threat data. See
+[`lazy-graph-rag.md`](lazy-graph-rag) for its full design, phases, metadata
+contract, limitations, and measured results.
 
 ### 9.2 Service and Data Flow
 

@@ -5,8 +5,14 @@ per-approach service/data-flow diagrams. Every diagram is checked in as a
 high-resolution PNG and a standalone HTML/SVG source.
 
 For exact per-approach steps, dependencies, tuning variables, and measured
-performance, see [`approaches.md`](approaches.md). This page focuses on where the
+performance, see [`approaches.md`](approaches). This page focuses on where the
 approaches are deployed and how their lanes connect to the Atlas stack.
+
+![RAG Showcase comparison overview](img/rag-showcase-comparison-overview.png)
+
+The comparison overview traces all seven retrieval lanes from callers, through
+Atlas-hosted aliases and services, to the shared response and evaluation surfaces.
+[Open the interactive comparison overview](diagrams/rag-showcase-comparison-overview.html).
 
 ## 1. Detailed Project Architecture
 
@@ -100,12 +106,12 @@ query tools before returning a final answer and tool trace.
 `n8n-adaptive-rag` is a workflow bridge. The n8n workflow classifies the query,
 routes it to a selected approach, shapes the response, and returns the answer plus
 route metadata to the OpenAI-compatible wrapper. Atlas seeds the checked-in workflow
-as `atlas-consumer-adaptive-rag`; the showcase wrapper only retains the temporary
-no-API-key activation compatibility step tracked by Atlas #514.
+as `atlas-consumer-adaptive-rag` and activates it even with no `N8N_API_KEY`
+(Atlas #720), so the showcase wrapper does no manual publish or n8n restart.
 
 ### 2.5 Lazy graph lane
 
-`lazy-graph-rag` takes dense seed chunks, derives lexical concepts, expands a
+`lazy-graph-rag` takes hybrid seed chunks, derives lexical concepts, expands a
 deterministic co-occurrence graph within depth/node/token budgets, and generates
 one answer from the selected chunks. The graph is built on the first query for a
 new corpus fingerprint and then reused; query observations are not written back.
@@ -164,10 +170,10 @@ sequenceDiagram
 ```
 
 `vanilla-rag` skips the rerank leg; `contextual-rag` is identical but queries the
-selected `RagContextual_<profile>` collection; `graph-rag` and `agentic-rag` delegate the middle to
-LightRAG / a ReAct tool loop; `n8n-adaptive-rag` inserts the n8n workflow between
-the endpoint and a routed approach; `lazy-graph-rag` adds deterministic concept
-expansion between dense seeding and generation.
+selected `RagContextual_<profile>` collection; `graph-rag` and `agentic-rag`
+delegate the middle to LightRAG / a ReAct tool loop; `n8n-adaptive-rag` inserts
+the n8n workflow between the endpoint and a routed approach; `lazy-graph-rag`
+adds deterministic concept expansion between hybrid seeding and generation.
 
 ## 5. Deployment Topology (Containers and Mounts)
 
@@ -225,6 +231,11 @@ Chrome on macOS:
 
 ```bash
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+"$CHROME" --headless=new --disable-gpu --hide-scrollbars \
+  --window-size=1800,900 --force-device-scale-factor=2 \
+  --screenshot=docs/diagrams/img/rag-showcase-comparison-overview.png \
+  file://"$PWD"/docs/diagrams/rag-showcase-comparison-overview.html
+
 "$CHROME" --headless=new --disable-gpu --hide-scrollbars \
   --window-size=2000,1050 --force-device-scale-factor=2 \
   --screenshot=docs/diagrams/img/architecture-detailed.png \

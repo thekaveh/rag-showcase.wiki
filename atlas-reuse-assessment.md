@@ -34,14 +34,15 @@ contains no RAG-specific logic and is a **strong candidate to upstream** as a
 documented downstream-routes extension point (symmetric to the `_user/` compose
 overlay).
 
-> **Resolved upstream.** Atlas `cd7aab7` (#162; documented in #164, `6fd482b`) upstreamed this exact seam
-> (`services/backend/app/app/plugin_seam.py`, #162/#164) — same `BACKEND_PLUGINS_DIR`
-> contract: load each immediate package exposing a module-level `router`,
-> pip-install its `requirements.txt`, no-op when the dir is absent. The showcase no
-> longer needs a fork-side seam; the plugin loads through Atlas's **native** seam via
-> the unchanged compose overlay (`BACKEND_PLUGINS_DIR=/app/plugins` + the
-> `backend_plugins/` mount). The override mechanism is identical — only the seam's
-> provider moved from the fork to upstream.
+> **Resolved upstream.** Atlas `cd7aab7` (#162; documented in #164, `6fd482b`)
+> upstreamed this exact seam (`services/backend/app/app/plugin_seam.py`,
+> #162/#164) — same `BACKEND_PLUGINS_DIR` contract: load each immediate package
+> exposing a module-level `router`, pip-install its `requirements.txt`, no-op when
+> the dir is absent. The showcase no longer needs a fork-side seam; the plugin
+> loads through Atlas's **native** seam via the unchanged compose overlay
+> (`BACKEND_PLUGINS_DIR=/app/plugins` + the `backend_plugins/` mount). The
+> override mechanism is identical — only the seam's provider moved from the fork
+> to upstream.
 >
 > The RAG package now also ships Atlas's optional `plugin.yml` contract. Its seven
 > approach routes share `/rag`, with `/rag/health`, inherited Kong auth, typed
@@ -65,12 +66,10 @@ API because Atlas had no consumer-owned alias contract. That made ownership
 implicit and left persisted duplicates during migration. Atlas #411 resolved the
 gap with versioned `litellm_models` declarations, approved endpoint templates,
 derived ownership metadata, collision checks, secret references, and generated
-startup configuration. Rag-showcase now uses that contract exclusively during
-normal operation. An idempotent exact-match reconciliation removes only unowned
-rows created by the retired registration script, including both the historical
-`/<approach>/v1` and current `/rag/<approach>/v1` route shapes. Because LiteLLM's
-four workers retain per-process route caches, a changed reconciliation triggers
-one proxy restart and a fresh zero-change verification.
+startup configuration. Rag-showcase now uses that contract exclusively. Atlas
+compiles the declared `litellm_models` into `config.yaml` before the proxy
+boots, so the aliases are discoverable in `/v1/models` at startup with no
+consumer-side reconciliation or proxy restart.
 
 ### 2.4 In-container path mismatch
 
@@ -200,20 +199,16 @@ fallback when Atlas performs this bounded convergence wait itself.
 
 ### 2.16 n8n no-API-key seeding does not publish active workflows
 
-Atlas's consumer workflow contract now validates, namespaces, imports, reconciles,
-and probes the Adaptive-RAG workflow. A fresh-volume validation against n8n 2.28.2
-found one remaining lifecycle gap: with `N8N_API_KEY` unset, the CLI import persists
-normalized `active: true` JSON as inactive. The production webhook remains 404, and
-the best-effort seed reports the failed probe without failing stack startup. A
-restart alone does not change the state.
+> **Resolved upstream.** Atlas #720 makes the n8n seed activate a consumer workflow
+> with no API key: it persists `active: true` via `n8n publish:workflow` and restarts
+> n8n once post-seed (`_reactivate_n8n_if_needed`) to register the production webhook
+> — with no consumer-side `docker restart` or manual publish.
 
-The showcase temporarily publishes only the Atlas-owned
-`atlas-consumer-adaptive-rag` id, reloads n8n, and then requires a successful real
-webhook answer. For upgrades, it deletes only the exact old `adaptiverag00001`
-identity: n8n's unpublish CLI leaves that workflow's unique webhook row behind, so
-the database foreign-key cascade is needed to prevent a legacy route from blocking
-or masking the probe. Atlas #514 tracks moving the activation/reload step upstream;
-the manifest and workflow source will remain unchanged when that shim is removed.
+Originally, with `N8N_API_KEY` unset, n8n 2.28.2's CLI import persisted normalized
+`active: true` JSON as inactive and the production webhook stayed 404 until a restart,
+so `start-all.sh` published the Atlas-owned id and reloaded n8n itself. That shim is
+now removed; the showcase only performs its real webhook probe (non-empty answer, an
+allowed delegated approach, and `rag_showcase.schema_version == 1`).
 
 ### 2.17 Generic ingestion lifecycle
 
@@ -253,8 +248,9 @@ manifest validation and therefore needed real ingestion evidence.
 
 > **Resolved upstream.** Atlas #602 creates `/home/appuser` in the backend image,
 > sends `file_source`, and records bounded upstream response bodies on failures.
-> Rag-showcase pinned Atlas `3c33250b` for that validation and removed its temporary cache environment
-> override. Live job `7127dcc3-7a45-40ad-ae28-5b547cf0bc8b` then completed all
+> Rag-showcase pinned Atlas `3c33250b` for that validation and removed its
+> temporary cache environment override. Live job
+> `7127dcc3-7a45-40ad-ae28-5b547cf0bc8b` then completed all
 > discover/parse/chunk/embed/vector-write/upload/drain/finalize phases.
 
 ### 2.20 LightRAG drain polling failed on transient status timeouts
@@ -327,9 +323,9 @@ This is role-scoped and does not apply request parameters globally.
   convergence:** Atlas #508 classifies the benign zero-exit signature. The showcase
   retains a stricter bounded wait for the observed intermediate `starting` state;
   it does not broaden accepted failures.
-- **Publish active n8n workflows without an API key** (§2.16): honor the effective
-  activation policy on fresh volumes, coalesce any required reload, and make required
-  webhook readiness deterministic (Atlas #514).
+- **(Resolved) Publish active n8n workflows without an API key** (§2.16): Atlas #720
+  now activates a seeded consumer workflow with no API key (publish + one post-seed
+  n8n restart), so the consumer needs no manual publish or reload.
 - **(Resolved) Provide generic RAG ingestion jobs** (§2.17): Atlas #413 now owns
   discover/parse/chunk/embed/vector-write/LightRAG-upload/drain/finalize; the
   showcase retains only its approach-specific contextual transform.
@@ -350,7 +346,7 @@ This is role-scoped and does not apply request parameters globally.
 
 ## 4. Live End-to-End Run — Resolved (2026-07-01)
 
-The first live e2e run was completed (see [comparison.md](comparison.md)). The
+The first live e2e run was completed (see [comparison.md](comparison)). The
 previously-open items are now assessed:
 
 - **LightRAG graph extraction** — fixed locally for the 11-document curated subset by

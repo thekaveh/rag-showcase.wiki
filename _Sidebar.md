@@ -1,12 +1,13 @@
 # RAG Showcase
 
 ## Home
-- [1 RAG Showcase](Home)
+- [RAG Showcase](Home)
 
 ## Get Started
 - [2.1 Overview](guide-overview)
 - [2.2 Quick Start](guide-quickstart)
 - [2.3 Hardware Sizing Guide](hardware)
+- [2.4 Running Graph Approaches Locally](guide-local-graph-runs)
 
 ## Approaches
 - [3.1 RAG Approach Internals](approaches)
@@ -42,3 +43,12 @@
 - [7.6 Cyber Threat Dataset Implementation Plan](superpowers-plans-2026-07-03-cyber-threat-dataset)
 - [7.7 Sortable Evaluation Leaderboards Design](superpowers-specs-2026-07-17-sortable-evaluation-leaderboards-design)
 - [7.8 Sortable Evaluation Leaderboards Implementation Plan](superpowers-plans-2026-07-17-sortable-evaluation-leaderboards)
+- [7.9 Consumer-Owned RAG Evaluation Matrix Implementation Plan](superpowers-plans-2026-07-13-consumer-evaluation-matrix)
+- [7.10 Approach Lifecycle Comparison and Renewed Evaluation Design](superpowers-specs-2026-07-16-approach-lifecycle-and-renewed-evaluation-design)
+- [7.11 Atlas Current Integration and Comprehensive Rerun Implementation Plan](superpowers-plans-2026-07-16-atlas-current-lifecycle-and-comprehensive-rerun)
+- [7.12 Per-Approach Service-Aware Data-Flow Diagrams Design](superpowers-specs-2026-07-17-per-approach-data-flow-diagrams-design)
+- [7.13 Per-Approach Service-Aware Data-Flow Diagrams Implementation Plan](superpowers-plans-2026-07-17-per-approach-data-flow-diagrams)
+- [7.14 Three-Surface Opener and Publishing Remediation Design](superpowers-specs-2026-07-31-three-surface-opener-remediation-design)
+- [7.15 Three-Surface Opener and Publishing Remediation Implementation Plan](superpowers-plans-2026-07-31-three-surface-opener-remediation)
+- [7.16 Brand-First Three-Surface Opener Design](superpowers-specs-2026-08-01-brand-first-opener-design)
+- [7.17 Brand-First Three-Surface Opener Implementation Plan](superpowers-plans-2026-08-01-brand-first-opener)

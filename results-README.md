@@ -2,9 +2,9 @@
 
 This directory is the committed-artifact ledger for validated, live Atlas-backed
 comparison runs. It records evidence and provenance; it does not present ranking
-tables. The generated [`evaluation-results.md`](evaluation-results.md) page is
+tables. The generated [`evaluation-results.md`](evaluation-results) page is
 the canonical complete leaderboard, and the generated
-[`dataset-complexity-report.md`](dataset-complexity-report.md) provides the
+[`dataset-complexity-report.md`](dataset-complexity-report) provides the
 dataset ladder and per-query view. The dataset catalog in
 `compare/datasets.yaml` identifies the active files
 for each measured dataset; older dated files remain provenance only.
@@ -80,13 +80,13 @@ the active report unless `compare/datasets.yaml` still references them.
   and validates snapshots.
 - `compare/report_datasets.py` reads active
   snapshots and generates
-  [`dataset-complexity-report.md`](dataset-complexity-report.md).
+  [`dataset-complexity-report.md`](dataset-complexity-report).
 - `compare/judge.py` reads the compatibility matrix only.
 - `compare/summarize.py` rebuilds deterministic
   evaluation summaries from canonical JSONL and an optional judgment artifact;
   its optional `--csv-output` is a long-form generated view of the same summary.
-- [`evaluation-methodology.md`](evaluation-methodology.md) defines the full
+- [`evaluation-methodology.md`](evaluation-methodology) defines the full
   ownership, metric, evidence, resume, and ranking contract.
-- [`evaluation-results.md`](evaluation-results.md) renders complete static
+- [`evaluation-results.md`](evaluation-results) renders complete static
   base and flavor leaderboards from the active summaries.
-- [`comparison.md`](comparison.md) interprets those generated rankings.
+- [`comparison.md`](comparison) interprets those generated rankings.

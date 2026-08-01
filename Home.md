@@ -1,42 +1,92 @@
----
-hide:
-  - navigation
----
+![Seven retrieval paths converging on one measured comparison](img/rag-showcase-banner.png)
 
-# 1 RAG Showcase
+<!-- opener:title -->
+<h1 align="center">RAG Showcase</h1>
+<!-- /opener:title -->
 
-<div class="hero-tagline" markdown>
-Seven RAG approaches, compared side by side — each served as an OpenAI-compatible
-endpoint on a fully-local [Atlas](https://github.com/thekaveh/atlas) stack. Ask one
-question in Open WebUI and watch the approaches answer in parallel, with a uniform
-answer, retrieved-context, and metrics surface. It doubles as a reproducible evaluation
-harness that measures *which approach wins on which kind of question*.
-</div>
+<!-- opener:tagline -->
+<p align="center"><strong>Seven RAG approaches. One shared stack. Measured side by side.</strong></p>
+<!-- /opener:tagline -->
 
-[Quick Start](guide-quickstart.md){ .md-button .md-button--primary }
-[Measured Results](comparison.md){ .md-button }
+<!-- opener:support -->
+<p align="center">Compare vector, hybrid, contextual, graph, agentic, adaptive, and lazy-graph retrieval through one reproducible Atlas evaluation harness.</p>
+<!-- /opener:support -->
+
+<!-- opener:badges -->
+<p align="center">
+  <img alt="Docs and tests" src="https://img.shields.io/github/actions/workflow/status/thekaveh/rag-showcase/docs.yml?branch=main&amp;label=docs%20%26%20tests">
+  <img alt="Atlas consumer contract" src="https://img.shields.io/github/actions/workflow/status/thekaveh/rag-showcase/atlas-contract.yml?branch=main&amp;label=Atlas%20contract">
+  <img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-2563eb.svg">
+</p>
+<!-- /opener:badges -->
+
+<!-- opener:tech-badges -->
+<p align="center">
+  <img alt="Atlas" src="https://img.shields.io/badge/Atlas-platform-0891b2">
+  <img alt="Open WebUI" src="https://img.shields.io/badge/Open%20WebUI-chat-111827?logo=openwebui&amp;logoColor=white">
+  <img alt="LiteLLM" src="https://img.shields.io/badge/LiteLLM-gateway-0f766e?logo=litellm&amp;logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-plugin%20API-009688?logo=fastapi&amp;logoColor=white">
+</p>
+<p align="center">
+  <img alt="Weaviate" src="https://img.shields.io/badge/Weaviate-vector%20store-00b3b3?logo=weaviate&amp;logoColor=white">
+  <img alt="LightRAG" src="https://img.shields.io/badge/LightRAG-knowledge%20graph-7c3aed">
+  <img alt="Neo4j" src="https://img.shields.io/badge/Neo4j-graph%20store-4581c3?logo=neo4j&amp;logoColor=white">
+  <img alt="Supabase and PostgreSQL" src="https://img.shields.io/badge/Supabase%20%2F%20Postgres-state-3ecf8e?logo=supabase&amp;logoColor=white">
+</p>
+<p align="center">
+  <img alt="Chonkie" src="https://img.shields.io/badge/Chonkie-chunking-f59e0b">
+  <img alt="TEI" src="https://img.shields.io/badge/TEI-reranking-f97316">
+  <img alt="n8n" src="https://img.shields.io/badge/n8n-workflows-ea4b71?logo=n8n&amp;logoColor=white">
+  <img alt="Ollama" src="https://img.shields.io/badge/Ollama-local%20models-111827?logo=ollama&amp;logoColor=white">
+  <img alt="Ragas" src="https://img.shields.io/badge/Ragas-evaluation-2563eb">
+</p>
+<!-- /opener:tech-badges -->
+
+<!-- opener:summary -->
+RAG Showcase serves seven retrieval strategies as OpenAI-compatible model aliases
+in Open WebUI, so one prompt can fan out across vanilla, hybrid, contextual,
+LightRAG graph, agentic, n8n-adaptive, and experimental lazy-graph retrieval.
+Atlas supplies the shared gateway, model routing, ingestion, stores, workflow
+services, and health lifecycle; this repository contributes the approach plugin,
+corpus ladder, tuning flavors, and evaluation harness. The differentiator is
+controlled comparison rather than a collection of disconnected demos: approaches
+consume the same dataset profile and embedding model, return one response envelope
+with available evidence and metrics, and are scored from persisted artifacts by
+Ragas and a blinded judge panel. The default stack can run locally, while provider
+and model choices remain configurable through Atlas.
+<!-- /opener:summary -->
+
+<p align="center">
+  <a href="guide/quickstart.md"><strong>Quick Start</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="evaluation-results.md"><strong>Measured Results</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="architecture.md"><strong>Architecture</strong></a>
+</p>
+
+<!-- opener:results -->
+> **Latest benchmark (2026-07-17):** all **380/380** answer cells completed across seven base approaches, twelve query-time flavors, and three datasets. Winners changed with dataset complexity. See the **[full sortable results](evaluation-results)**, [methodology](evaluation-methodology), and [artifact ledger](results-README).
+<!-- /opener:results -->
 
 ## 1. The Seven Approaches
 
 | Endpoint | Approach | Designed to shine on |
-|----------|----------|----------------------|
-| [`vanilla-rag`](approaches.md#3-vanilla-rag) | Dense top-k retrieval, then a single generation call (the control) | Simple factoids; the baseline |
-| [`hybrid-rag`](approaches.md#4-hybrid-rag) | Weaviate hybrid retrieval (BM25 + dense), then TEI reranking | Exact keyword and identifier queries |
-| [`contextual-rag`](approaches.md#5-contextual-rag) | Anthropic Contextual Retrieval over context-prefixed chunks | Context-starved chunks |
-| [`graph-rag`](approaches.md#6-graph-rag) | LightRAG over extracted entities, relationships, and vector context | Graph-shaped relationship questions |
-| [`agentic-rag`](approaches.md#7-agentic-rag) | ReAct loop over vector and graph retrieval tools | Multi-hop and comparative questions |
-| [`n8n-adaptive-rag`](approaches.md#8-n8n-adaptive-rag) | Low-code workflow that routes by query complexity | Mixed simple-and-complex batches |
-| [`lazy-graph-rag`](approaches.md#9-experimental-lazy-graph-rag) | Deterministic concept graph with budgeted query-time expansion | Graph-shaped corpora under a lower indexing budget |
+|---|---|---|
+| [`vanilla-rag`](approaches#3-vanilla-rag) | Dense top-k retrieval, then a single generation call (the control) | Simple factoids; the baseline |
+| [`hybrid-rag`](approaches#4-hybrid-rag) | Weaviate hybrid retrieval (BM25 + dense), then TEI reranking | Exact keyword and identifier queries |
+| [`contextual-rag`](approaches#5-contextual-rag) | Anthropic Contextual Retrieval over context-prefixed chunks | Context-starved chunks |
+| [`graph-rag`](approaches#6-graph-rag) | LightRAG over extracted entities, relationships, and vector context | Graph-shaped relationship questions |
+| [`agentic-rag`](approaches#7-agentic-rag) | ReAct loop over vector and graph retrieval tools | Multi-hop and comparative questions |
+| [`n8n-adaptive-rag`](approaches#8-n8n-adaptive-rag) | Low-code workflow that routes by query complexity | Mixed simple-and-complex batches |
+| [`lazy-graph-rag`](approaches#9-experimental-lazy-graph-rag) | Deterministic concept graph with budgeted query-time expansion | Graph-shaped corpora under a lower indexing budget |
 
 The last column is the design intent behind each demo query family, not a measured
 result — the committed runs contradict some intended contrasts (see the
-[per-query winners](dataset-complexity-report.md)).
+[per-query winners](dataset-complexity-report)).
 
 Any approach can also expose tuned **flavors** — for example `hybrid-rag-high-recall`
 or `graph-rag-fast` — that route to the same base approach with reproducible parameter
-overrides and their own selectable model alias. See [Flavor Tuning](approach-flavor-tuning.md).
+overrides and their own selectable model alias. See [Flavor Tuning](approach-flavor-tuning).
 
-The [experimental `lazy-graph-rag`](lazy-graph-rag.md) endpoint is the seventh
+The [experimental `lazy-graph-rag`](lazy-graph-rag) endpoint is the seventh
 supported base approach. It remains outside the backward-compatible ad hoc
 `default` matrix expansion, but joins the measured dataset ladder when
 `--include-flavor-tier` is selected.
@@ -49,22 +99,21 @@ across three datasets of increasing structure. All 380 answer cells succeeded:
 input:
 
 | Dataset | Winning configuration | Judge score |
-|---------|-----------------------|:-----------:|
+|---|---|:---:|
 | Baseline curated | `vanilla-rag` | 4.17 |
 | Graph-native dossiers | `lazy-graph-rag` | 4.31 |
 | Cyber-threat graph (MITRE ATT&CK) | `contextual-rag` | 3.17 |
 
 The flavor-tier winners were `lazy-graph-rag-wide`,
 `hybrid-rag-high-recall`, and `hybrid-rag-fast`. These are concise headlines.
-The [Full sortable leaderboards](evaluation-results.md) contain every approach
-and metric; the [methodology](evaluation-methodology.md),
-[dataset complexity report](dataset-complexity-report.md), and
-[live-run artifact ledger](results-README.md) provide the protocol, ladder, and
+The [Full sortable leaderboards](evaluation-results) contain every approach
+and metric; the [methodology](evaluation-methodology),
+[dataset complexity report](dataset-complexity-report), and
+[live-run artifact ledger](results-README) provide the protocol, ladder, and
 source artifacts.
 
 ## 3. Documentation
 
-<div class="grid cards" markdown>
 
 -   **Get Started**
 
@@ -72,7 +121,7 @@ source artifacts.
 
     Prerequisites, one-command bring-up, and driving the comparison in Open WebUI.
 
-    [Quick Start](guide-quickstart.md)
+    [Quick Start](guide-quickstart)
 
 -   **The Approaches**
 
@@ -80,7 +129,7 @@ source artifacts.
 
     Step-by-step internals, dependencies, and tuning knobs for all seven.
 
-    [Approach Internals](approaches.md)
+    [Approach Internals](approaches)
 
 -   **Evaluation and Results**
 
@@ -89,7 +138,7 @@ source artifacts.
     Complete sortable rankings, methodology, the dataset complexity ladder, and
     committed live-run artifacts.
 
-    [Full sortable leaderboards](evaluation-results.md)
+    [Full sortable leaderboards](evaluation-results)
 
 -   **Architecture**
 
@@ -97,9 +146,8 @@ source artifacts.
 
     The plugin seam, LiteLLM, retrieval stores, and workflow services.
 
-    [System Architecture](architecture.md)
+    [System Architecture](architecture)
 
-</div>
 
 ## 4. Fully Local by Default
 
@@ -107,10 +155,10 @@ Everything runs on your own machine: local models through Atlas's Ollama provide
 (`qwen3.6:latest` for chat and LightRAG keyword/query roles, `nomic-embed-text` for
 embeddings, and `mistral-small3.2:24b` for LightRAG extraction), Weaviate and LightRAG
 for retrieval, a TEI reranker, and a local judge panel. No cloud calls are required to
-run the showcase or reproduce its results. See the [Hardware Sizing](hardware.md) guide
+run the showcase or reproduce its results. See the [Hardware Sizing](hardware) guide
 for minimum and recommended profiles.
 
 The project is also a deliberate test-drive of Atlas as reusable infrastructure. The
-[Atlas Reuse Assessment](atlas-reuse-assessment.md) records what reused cleanly, the
-seams that were added, and the [pinned dependency contracts](dependency-contracts.md)
+[Atlas Reuse Assessment](atlas-reuse-assessment) records what reused cleanly, the
+seams that were added, and the [pinned dependency contracts](dependency-contracts)
 each integration was verified against.

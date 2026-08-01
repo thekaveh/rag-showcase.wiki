@@ -3,7 +3,7 @@
 A side-by-side comparison of the RAG approaches in this repo, run against a live
 `gen-ai-rag` Atlas stack. The recorded 2026-07-17 run used a local workstation
 with host Ollama; that is run metadata, not a repo requirement. See
-[`hardware.md`](hardware.md) for hardware guidance without assuming one host shape.
+[`hardware.md`](hardware) for hardware guidance without assuming one host shape.
 
 - **Run date:** 2026-07-17
 - **Approaches compared:** all 6 canonical approaches plus explicitly selected
@@ -23,15 +23,15 @@ with host Ollama; that is run metadata, not a repo requirement. See
   JSONL, deterministic evaluation JSON, and compatibility matrix/judgment JSON.
   Raw working outputs live under gitignored `compare/results/`; the ladder
   validated and committed matrix, judgments, canonical evidence JSONL, and
-  deterministic evaluation JSON for each dataset under [`results/`](results-README.md).
+  deterministic evaluation JSON for each dataset under [`results/`](results-README).
 - **Methodology:** the full protocol, model-role map, judge-panel design, and
   dataset-ladder process are documented in
-  [`evaluation-methodology.md`](evaluation-methodology.md).
+  [`evaluation-methodology.md`](evaluation-methodology).
 
 The experimental lazy graph family remains excluded from `default`, but its base
 alias was selected explicitly for this run. Its implementation, cold/warm cache
 measurements, and keep-experimental decision are documented in
-[`lazy-graph-rag.md`](lazy-graph-rag.md).
+[`lazy-graph-rag.md`](lazy-graph-rag).
 
 ## 1. Headline
 
@@ -39,8 +39,8 @@ The renewed ladder completed its requested base-family and flavor cells across
 all three measured datasets without response errors or timeouts. Rankings shifted
 with the corpus, and the flavor tier changed the leading configuration on each
 measured rung. The generated
-[base leaderboard](evaluation-results.md#2-overall-base-approach-leaderboard)
-and [flavor leaderboard](evaluation-results.md#4-overall-flavor-alias-leaderboard)
+[base leaderboard](evaluation-results#2-overall-base-approach-leaderboard)
+and [flavor leaderboard](evaluation-results#4-overall-flavor-alias-leaderboard)
 own the exact ranks, scores, coverage, failures, and latency values.
 
 The current run depends on these integration fixes and operating choices:
@@ -107,7 +107,7 @@ For the dataset-by-dataset view, use the dataset manifest and report generator:
 uv run python compare/report_datasets.py --output docs/dataset-complexity-report.md
 ```
 
-That report is committed at [`docs/dataset-complexity-report.md`](dataset-complexity-report.md)
+That report is committed at [`docs/dataset-complexity-report.md`](dataset-complexity-report)
 and is organized by input dataset complexity rather than by vector/graph collection.
 
 The committed 2026-07-17 ladder used the end-to-end runner so every measured
@@ -127,7 +127,7 @@ uv run python scripts/run-dataset-ladder.py \
 ## 3. The approaches
 
 See the README for the entry table and
-[`docs/approaches.md`](approaches.md) for exact internal steps, dependencies,
+[`docs/approaches.md`](approaches) for exact internal steps, dependencies,
 tuning variables, and measured behavior. In one line each:
 `vanilla-rag` is dense top-k; `hybrid-rag` adds BM25 and TEI rerank;
 `contextual-rag` retrieves context-prefixed chunks; `graph-rag` delegates to
@@ -140,7 +140,7 @@ LightRAG; `agentic-rag` runs a ReAct loop over vector and graph tools; and
 | Concern | This run |
 |---|---|
 | Hardware | Mac Studio M2 Ultra, 192 GB unified memory |
-| Atlas | final pin `c744467e` (`v0.1.0-438-gc744467e`), project `rag-showcase`; baseline/graph-native rows record pre-rerank-fix `2229fee9`, cyber rows record `c744467e` |
+| Atlas | 2026-07-17 run pin `c744467e` (`v0.1.0-438-gc744467e`; current pin `3c03bbfc`), project `rag-showcase`; baseline/graph-native rows record pre-rerank-fix `2229fee9`, cyber rows record `c744467e` |
 | Ports | baseline and graph-native `64500-64609`; cyber `22000-22109`; both blocks were verified free at assignment |
 | Provider | host Ollama selected through Atlas `ollama-localhost`; ComfyUI disabled as not applicable |
 | Generation | local Ollama `qwen3.6:latest`, with Atlas-scoped `think:false` |
@@ -189,11 +189,11 @@ experimental lazy-graph path, and the cyber corpus favors context-prefixed
 retrieval. The flavor tier reinforces that query-time tuning is dataset-specific,
 rather than evidence that one base family is universally superior.
 
-The [complete leaderboards](evaluation-results.md) contain the generated base and
+The [complete leaderboards](evaluation-results) contain the generated base and
 flavor tables for every approach and metric, including coverage, failures,
 latency, Ragas, and judge-panel fields. The generated
-[dataset complexity report](dataset-complexity-report.md) retains the ladder and
-per-query views, while the [artifact ledger](results-README.md) identifies the
+[dataset complexity report](dataset-complexity-report) retains the ladder and
+per-query views, while the [artifact ledger](results-README) identifies the
 committed evidence behind those tables.
 
 ## 7. Judgment Panel
@@ -224,14 +224,14 @@ The quality story is more nuanced. Default `graph-rag` remained operational
 across the ladder, but its aggregate position varied by dataset. Atlas-managed
 profiles materially changed both quality and latency, but no one graph profile
 dominated every dataset. See the generated
-[base leaderboard](evaluation-results.md#3-base-approaches-by-dataset)
+[base leaderboard](evaluation-results#3-base-approaches-by-dataset)
 for the exact per-dataset comparisons.
 
 The rerank-enabled profile is technically healthy but remains opt-in. Against
 the other graph profiles, reranking changed quality and answer-relevancy tradeoffs
 without a consistent benefit across datasets, while adding latency. The detailed
 tradeoff table is in
-[`approach-flavor-tuning.md`](approach-flavor-tuning.md#81-lightrag-rerank-tradeoff).
+[`approach-flavor-tuning.md`](approach-flavor-tuning#81-lightrag-rerank-tradeoff).
 
 The cyber corpus is the clearest warning against assuming that a graph-shaped
 input automatically favors the LLM-extracted graph endpoint. The ATT&CK docs are
@@ -239,7 +239,7 @@ highly relational, but the judges favored contextual retrieval overall. Lazy
 graph led the graph-native rung and makes no index-time LLM calls. It remains
 experimental because co-occurrence
 edges are untyped and its concept extractor is deliberately lightweight. See
-[`lazy-graph-rag.md`](lazy-graph-rag.md) for the measured keep decision.
+[`lazy-graph-rag.md`](lazy-graph-rag) for the measured keep decision.
 
 ## 9. Caveats
 

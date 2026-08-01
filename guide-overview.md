@@ -6,7 +6,7 @@ generation model for the chunk-based approaches — so the dominant variable is 
 *retrieval-and-reasoning approach* itself. Two deliberate exceptions: `graph-rag`
 generates through LightRAG's QUERY role model, and `n8n-adaptive-rag` inherits the
 generator of whichever approach it routes to (see
-[Evaluation Methodology §4](evaluation-methodology.md)).
+[Evaluation Methodology §4](evaluation-methodology)).
 
 ## 1. How It Runs
 
@@ -28,7 +28,8 @@ flowchart LR
     R --> A[agentic-rag]
     R --> N[n8n-adaptive-rag]
     R --> LG[lazy-graph-rag]
-    V & H & C & A --> W[(Weaviate<br/>+ TEI rerank)]
+    V & H & C & A & LG --> W[(Weaviate)]
+    H & C -.->|rerank| TEI[(TEI reranker)]
     G & A --> LR[(LightRAG<br/>knowledge graph)]
     LG --> LC[(Persistent lazy<br/>concept-graph cache)]
     N --> WF[n8n workflow<br/>classify → route]
@@ -44,7 +45,7 @@ Named tuning **flavors** such as `graph-rag-wide` or `hybrid-rag-high-recall` ca
 appear as model aliases. They route to the same base approach with **reproducible
 parameter overrides** (retrieval depth, rerank on/off, graph query mode, agent step
 budget, …). One base approach can therefore be benchmarked at several operating points
-without code changes. See [Flavor Tuning](approach-flavor-tuning.md).
+without code changes. See [Flavor Tuning](approach-flavor-tuning).
 
 ## 3. Fair-Comparison Guarantees
 
@@ -57,11 +58,11 @@ without code changes. See [Flavor Tuning](approach-flavor-tuning.md).
   generator is LightRAG's QUERY role model by design); LLM roles are **local-first**
   (`backend_plugins/rag/roles.yaml`).
 - **Uniform output contract** — every approach returns the same answer/context/metrics
-  shape, which the [evaluation harness](evaluation-methodology.md) parses and scores.
+  shape, which the [evaluation harness](evaluation-methodology) parses and scores.
 
 ## 4. Further Reading
 
-- [Quick Start](guide-quickstart.md) — bring the whole stack up with one command.
-- [Approach Internals](approaches.md) — the exact steps, dependencies, and knobs per approach.
-- [System Architecture](architecture.md) — the full topology and per-approach flow phases.
-- [Evaluation & Results](evaluation-methodology.md) — how the judge panel and dataset ladder work.
+- [Quick Start](guide-quickstart) — bring the whole stack up with one command.
+- [Approach Internals](approaches) — the exact steps, dependencies, and knobs per approach.
+- [System Architecture](architecture) — the full topology and per-approach flow phases.
+- [Evaluation & Results](evaluation-methodology) — how the judge panel and dataset ladder work.

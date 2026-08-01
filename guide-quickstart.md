@@ -7,20 +7,21 @@ Git submodule at `infra/`) and comes up with **one command**.
 
 Atlas's requirements apply:
 
-- **Docker** + **Docker Compose 2.24.4 or newer**, installed and running. The
-  temporary disabled-service compatibility overlay uses Compose's `!reset` tag.
+- **Docker** + **Docker Compose 2.20.3 or newer** (Atlas recommends 2.26.0+),
+  installed and running. The Compose top-level file merges fragments via the
+  native `include:` directive.
 - The vendored `infra/` submodule initialized:
   ```bash
   git submodule update --init --recursive
   ```
 - Host tools **`uv`** and **`python3`** (Atlas's bootstrapper and the host-side corpus fetch use them).
-- An Atlas-supported LLM backend. The wrapper leaves provider selection to Atlas;
-  set `RAG_SHOWCASE_LLM_PROVIDER_SOURCE=ollama-localhost` for one run when an
-  existing host Ollama should be used.
+- An Atlas-supported LLM backend. The manifest commits `LLM_PROVIDER_SOURCE: auto`,
+  so each host resolves the best source (an existing host Ollama if installed, else
+  a container) automatically — no per-run flag.
 - Disk / RAM / headroom for the `gen-ai-rag` stack plus your chosen local models. The
   default local run activates `mistral-small3.2:24b` for LightRAG extraction and
   uses `qwen3.6:latest` for graph keyword/query roles — see
-  [Hardware Sizing](hardware.md) for minimum and recommended profiles.
+  [Hardware Sizing](hardware) for minimum and recommended profiles.
 
 ## 2. Bring It Up
 
@@ -30,10 +31,12 @@ Atlas's requirements apply:
 
 This single script:
 
-1. Serializes launch-time selection, chooses a completely free 110-port block below
-   the OS dynamic/private range, and rechecks it immediately before Atlas binds.
-   The project name is `rag-showcase`. Set `RAG_SHOWCASE_BASE_PORT` to require a
-   specific block; startup rejects it if any port is occupied.
+1. Starts Atlas with durable `BASE_PORT: auto` in the manifest, so Atlas resolves a
+   completely free 110-port block below the OS dynamic/private range once and keeps
+   it stable across restarts (persisted to `infra/.env`).
+   The project name is `rag-showcase` (override with `RAG_SHOWCASE_PROJECT_NAME`).
+   Set `RAG_SHOWCASE_BASE_PORT` to pin a specific block; Atlas rejects it if any
+   port is occupied.
 2. Selects `atlas.consumer.yml` and runs Atlas's native headless env backfill,
    manifest-aware Compose validation, and consumer doctor. The manifest declares
    project/brand metadata, the env
@@ -57,16 +60,21 @@ This single script:
    and every expected init service exited zero.
 5. Waits for model readiness (embed + chat), submits the `showcase_default` Atlas
    **RAG ingestion job**, waits on its machine-readable phase record, and then builds
-   the contextual collection from Atlas-written plain chunks. It verifies all
-   Atlas-declared base and flavor aliases. Each start also removes
-   any exact legacy database duplicates from the retired registration script,
-   including rows restored with an older database, without touching unrelated models.
-   If cleanup occurs, LiteLLM reloads once so all four workers discard stale routes.
+   the contextual collection from Atlas-written plain chunks. Atlas compiles the
+   consumer-declared LiteLLM aliases into `config.yaml` before the proxy boots, so
+   they are discoverable in `/v1/models` at startup with no consumer-side reconcile
+   or restart.
 6. Prints the Open WebUI URL.
 
 !!! tip "First run downloads models"
     With local models, the first run may pull several GB, so it takes a while.
     `start-all.sh` gates on model readiness — let it finish.
+
+!!! note "Running the graph approaches locally"
+    LightRAG graph extraction is the heaviest local step and has host-specific
+    footguns (Ollama version skew, model-churn eviction, and an upstream
+    extract-runaway bug). If a run stalls at ingestion or `graph-rag` returns
+    nothing, see [Running Graph Approaches Locally](guide-local-graph-runs).
 
 Then open the printed URL, start a **multi-model chat**, and select:
 `vanilla-rag`, `hybrid-rag`, `contextual-rag`, `graph-rag`, `agentic-rag`,
@@ -89,20 +97,17 @@ ATLAS_CONSUMER_MANIFEST="$PWD/atlas.consumer.local.yml" ./scripts/start-all.sh
 ```
 
 Atlas's detached startup revalidates after applying the wrapper's source flags.
-The stable service contracts deliberately fix LightRAG to a container, TEI to its
-CPU container, and Docling to disabled. LLM and ComfyUI sources are not assumed:
-the wrapper uses Atlas's active configuration unless
-`RAG_SHOWCASE_LLM_PROVIDER_SOURCE` or `RAG_SHOWCASE_COMFYUI_SOURCE` is supplied.
-Alternate consumer manifests customize model roles, branding, and other values.
-
-For example, a host-runtime launch is explicit and leaves unrelated host services
-under their existing owners:
+All compute sources are committed in `atlas.consumer.yml` (`profile: dev` +
+`env.values`): `LLM_PROVIDER_SOURCE: auto` (host-adaptive), LightRAG in a container,
+TEI on its CPU container, and Docling disabled. So a plain start is correct on every
+host and needs no per-run source flag:
 
 ```bash
-RAG_SHOWCASE_LLM_PROVIDER_SOURCE=ollama-localhost \
-RAG_SHOWCASE_COMFYUI_SOURCE=managed-localhost-mps \
 ./scripts/start-all.sh
 ```
+
+To pin or change a source, edit the manifest, or pass `--llm-provider-source` (etc.)
+directly to `infra/start.sh` for a one-off — an operator flag wins that run.
 
 ComfyUI is not required by the `gen-ai-rag` track, so omit its override unless an
 enabled Atlas service actually needs it.
@@ -117,7 +122,7 @@ python3 -m pip install datasets
 ```
 
 Without it, ingestion uses only the bundled keyword docs, so the thematic / multi-hop
-demo queries have little to work with. See the [Corpus Overview](components-corpus.md).
+demo queries have little to work with. See `corpus/README.md`.
 
 The dataset ladder selects the matching manifest profile (`baseline_curated`,
 `graph_native`, and so on) before the stack starts. Atlas owns discover, parse,
@@ -128,11 +133,11 @@ the `contextual-rag` approach rather than generic infrastructure.
 ## 4. The n8n Workflow
 
 The `n8n-adaptive-rag` workflow is checked in and declared in
-`atlas.consumer.yml`. Atlas validates, namespaces, imports, and probes it; the
-wrapper verifies the real production webhook before reporting readiness. A narrow
-publish/reload compatibility step remains for no-API-key installs until Atlas #514
-lands. See the [n8n Adaptive Workflow](components-n8n.md) page for ownership,
-lifecycle, workflow shape, and tuning knobs.
+`atlas.consumer.yml`. Atlas validates, namespaces, imports, activates, and probes it
+— including activation with no `N8N_API_KEY` (Atlas #720), so the wrapper does no
+manual publish or n8n restart; it only verifies the real production webhook before
+reporting readiness. See `n8n/README.md` for
+ownership, lifecycle, workflow shape, and tuning knobs.
 
 ## 5. Development and Testing
 
@@ -152,6 +157,20 @@ non-default gateway:
 LITELLM_BASE_URL="http://other-host:4000" LITELLM_MASTER_KEY="sk-yourkey" \
   uv run pytest tests
 ```
+
+To confirm the evaluation's Atlas-infra dependencies are up and in order — the
+LiteLLM aliases, Weaviate plus its ingested collections, LightRAG (health plus
+knowledge-graph population), the TEI reranker, n8n, and the required Ollama models
+(pulled, not just declared), and flags an Ollama client/server version skew —
+**without** running any ingestion, approach, or the LLM judge, run the read-only
+preflight against a started stack:
+
+```bash
+make eval-check        # Atlas `doctor` (static) + live read-only dependency probes
+```
+
+It exits non-zero if anything is missing or unreachable, so it is a cheap gate
+before an expensive matrix run.
 
 Build these docs locally with:
 

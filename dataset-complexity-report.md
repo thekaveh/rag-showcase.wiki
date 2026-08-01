@@ -3,7 +3,7 @@
 This generated report is the dataset-ladder and per-query view, not the
 canonical all-metric ranking presentation. The complete static base and
 flavor tables for every approach and metric are in
-[`evaluation-results.md`](evaluation-results.md).
+[`evaluation-results.md`](evaluation-results).
 
 It tracks approach rankings by input dataset, ordered from the
 simplest curated corpus to increasingly graph-heavy real-world candidates.
@@ -14,11 +14,11 @@ Each row also names the Atlas ingestion profile whose revision and job id
 are stored with newly generated matrix and judgment snapshots.
 
 For the run protocol, model roles, approach invocation details, and
-judge-panel design, see [`evaluation-methodology.md`](evaluation-methodology.md).
+judge-panel design, see [`evaluation-methodology.md`](evaluation-methodology).
 Committed evidence and provenance are listed in
-[`results/README.md`](results-README.md).
+[`results/README.md`](results-README).
 For approach-by-approach internals and tuning surfaces, see
-[`approaches.md`](approaches.md).
+[`approaches.md`](approaches).
 
 ## 1. Dataset Complexity Ladder
 
