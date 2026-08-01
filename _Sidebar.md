@@ -52,3 +52,5 @@
 - [7.15 Three-Surface Opener and Publishing Remediation Implementation Plan](superpowers-plans-2026-07-31-three-surface-opener-remediation)
 - [7.16 Brand-First Three-Surface Opener Design](superpowers-specs-2026-08-01-brand-first-opener-design)
 - [7.17 Brand-First Three-Surface Opener Implementation Plan](superpowers-plans-2026-08-01-brand-first-opener)
+- [7.18 Labeled Brand Banner Design](superpowers-specs-2026-08-01-labeled-brand-banner-design)
+- [7.19 Labeled Brand Banner Implementation Plan](superpowers-plans-2026-08-01-labeled-brand-banner)
