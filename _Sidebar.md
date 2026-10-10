@@ -8,6 +8,7 @@
 - [2.2 Quick Start](guide-quickstart)
 - [2.3 Hardware Sizing Guide](hardware)
 - [2.4 Running Graph Approaches Locally](guide-local-graph-runs)
+- [2.5 Operations and Configuration](guide-operations)
 
 ## Approaches
 - [3.1 RAG Approach Internals](approaches)
@@ -54,3 +55,4 @@
 - [7.17 Brand-First Three-Surface Opener Implementation Plan](superpowers-plans-2026-08-01-brand-first-opener)
 - [7.18 Labeled Brand Banner Design](superpowers-specs-2026-08-01-labeled-brand-banner-design)
 - [7.19 Labeled Brand Banner Implementation Plan](superpowers-plans-2026-08-01-labeled-brand-banner)
+- [7.20 Documentation Reference](reference)
